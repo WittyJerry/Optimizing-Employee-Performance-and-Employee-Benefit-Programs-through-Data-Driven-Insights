@@ -1,155 +1,105 @@
-# Optimizing Employee Performance and Employee Benefit Programs through Data-Driven Insights
+# Tech Innovators Inc.: Employee Performance and Benefits Analytics
 
----
+An HR analytics project for Tech Innovators Inc., joining employee performance data with benefit usage and satisfaction for 244 employees. The analysis identifies where performance, training, and benefits need attention, while being explicit about what the data cannot prove.
 
-## Table of Contents
-- [Project Overview](#project-overview)
-- [Business Introduction](#business-introduction)
-- [Business Problem](#business-problem)
-- [Rationale for the Project](#rationale-for-the-project)
-- [Aim of Project](#aim-of-project)
-- [Project Objectives](#project-objectives)
-- [Data Sources](#data-sources)
-- [Tools Used](#tools-used)
-- [Data Cleaning & Preparation](#data-cleaning--preparation)
-- [Exploratory Data Analysis](#exploratory-data-analysis)
-- [Data Analysis](#data-analysis)
-- [Results / Findings](#results--findings)
-- [Recommendations](#recommendations)
-- [Limitations](#limitations)
-- [References](#references)
+## Business problem
 
----
+HR and leadership needed one consistent view of performance ratings, training completion, attendance, engagement, project delivery, and benefit satisfaction by department, instead of fragmented extracts with unknown denominators.
 
-## Project Overview
-This project integrates employee performance and benefit data to optimize HR strategy at **Tech Innovators Inc.**  
-Using Looker Studio dashboards, correlations between attendance, training, and performance were analyzed while tracking benefit usage and satisfaction.  
-Insights enabled proactive HR interventions and resource allocation.
+## Data and grain
 
----
+- **Employees:** 244
+- **Benefit records:** 584, at employee plus benefit-type grain
+- **Quality:** no missing values, exact duplicates, or unmatched IDs in the supplied fields
+- **Dates, costs, and eligibility:** not supplied
 
-## Business Introduction
-**Tech Innovators Inc.**, founded in 2015, is a New York-based technology and consulting firm serving SMBs across North America.  
-The company specializes in IT solutions, custom software, and cloud services, employing over 200 staff.  
-Recent investments in employee development and remote work infrastructure highlighted the need for performance and benefits analytics.
+## Tools
 
----
+- **Excel:** HR workbook, reconciliation, and department summaries
+- **Python:** validation, statistical testing, and benefit analysis
+- **Looker Studio:** performance and benefits dashboards for HR monitoring
 
-## Business Problem
-Challenges included:
-- Fragmented performance data across departments, limiting visibility  
-- Underutilized employee benefit programs with unknown ROI  
-- Delays in identifying at-risk employees and optimizing development programs  
+## Method and definitions
 
-**Impact:**
-- Operational inefficiencies in performance management  
-- Rising HR costs from underused benefits  
-- Employee dissatisfaction, lower engagement, and turnover risk  
+- Validated employee and benefit grains separately before joining, so benefit records do not inflate employee counts.
+- Defined training completion, attendance, engagement, project delivery, and benefit satisfaction with explicit denominators.
+- Compared rating change between training completers and non-completers with a Mann-Whitney test and Holm correction.
+- Suppressed small groups in dashboard views rather than reporting unstable department slices as fact.
 
----
+## Key findings
 
-## Rationale for the Project
-The project aimed to:
-- Provide real-time HR visibility  
-- Enable data-driven decisions for performance and benefit optimization  
-- Improve employee engagement, satisfaction, and retention  
-- Support strategic workforce scaling  
+| Measure | Result | Denominator / definition |
+| --- | ---: | --- |
+| Employees | 244 | Employee grain |
+| Benefit records | 584 | Employee plus benefit type |
+| Current rating | 3.18 / 5 | Versus previous rating of 2.68 / 5 |
+| Training completion | 119 / 244 = 48.77% | Employees completing training |
+| Attendance | 90.63% | Recorded attendance rate |
+| Engagement | 2.97 / 5 | Employee engagement score |
+| Project delivery | 78.41% | Recorded delivery rate |
+| Benefit satisfaction | 3.07 / 5 | Across benefit records |
+| Highest department rating | Marketing, 3.63 / 5 | Current rating |
+| Lowest department rating | Finance, 2.76 / 5 | Smallest gain, +0.28 |
+| Finance training completion | 34.48% | Lowest department completion |
 
----
+- Ratings improved overall, from 2.68/5 to 3.18/5, but Finance trails at 2.76/5 with the smallest gain and the lowest training completion at 34.48%.
+- Training completers gained +0.89 rating points versus +0.14 for non-completers, a difference that remained significant after Holm correction. The groups also differed at baseline, so this does not prove training caused the gain.
+- Gym is the most used benefit, with 481 recorded uses and satisfaction of 3.06/5. Health insurance has 417 uses and the strongest satisfaction at 4.07/5.
+- Wellness is the investigation priority: 258 recorded uses but satisfaction of only 1.73/5.
+- Paid time-off has only nine records and unknown eligibility, so its satisfaction score should not be compared directly with widely used benefits.
 
-## Aim of Project
-Enable HR and leadership to make timely, data-driven decisions on employee development, performance management, and benefits optimization by integrating fragmented datasets into real-time dashboards.
+## Dashboard
 
----
+![Tech Innovators dashboard, HR overview](TechInnovators_Dashboard_Updated.png)
 
-## Project Objectives
-- Centralize performance and benefit data across departments  
-- Analyze correlations between attendance, training, and performance  
-- Identify low-performing benefit programs and optimize allocation  
-- Flag at-risk employees for proactive interventions  
-- Provide department- and location-specific insights to HR and leadership  
-
----
-
-## Data Sources
-- **Employee Performance Data:** Employee ID, Department, Role, Quarterly Performance Rating, Attendance, Training Completion, Project Delivery Success, Engagement Score  
-- **Employee Benefits Data:** Benefit Type, Usage Frequency, Satisfaction  
-- **Employee Demographics:** Age, Gender, Tenure, Location  
-
----
-
-## Tools Used
-- **Looker Studio:** Real-time dashboards, analytics, visualization  
-- **Google Sheets:** Raw HR data extraction and preprocessing  
-
----
-
-## Data Cleaning & Preparation
-- Consolidated fragmented performance and benefit datasets  
-- Standardized department and location naming  
-- Handled missing or inconsistent performance ratings and attendance data  
-- Prepared benefit usage metrics for ROI and satisfaction analysis  
-
----
-
-## Exploratory Data Analysis
-- Analyzed performance trends by department and location  
-- Examined correlations between attendance, training completion, and performance  
-- Reviewed employee benefit usage and satisfaction rates  
-- Identified high-risk employees for proactive management  
-
----
-
-## Data Analysis
-- Aggregated quarterly performance ratings and attendance  
-- Linked benefit usage and satisfaction to performance outcomes  
-- Visualized risk flags and top-performing employees by department  
-- Tracked low-ROI benefits to inform resource reallocation  
-
----
-
-## Results / Findings
-
-### Employee Performance Report
-**Employee Performance Report Dashboard:**
-![Employee Performance Report Dashboard](https://github.com/WittyJerry/Optimizing-Employee-Performance-and-Employee-Benefit-Programs-through-Data-Driven-Insights/blob/main/Employee%20benefit%20report.png)
-
-- Total Employees: **244**  
-- Average Rating: **3.17**  
-- At-Risk Employees: **44%**  
-- High Performers: **36%**  
-- **Correlation:** Higher attendance and training completion linked to better performance  
-
-### Employee Benefit Report
-**Employee Benefit Report Dashboard:**
-![Employee Benefit Report Dashboard](https://github.com/WittyJerry/Optimizing-Employee-Performance-and-Employee-Benefit-Programs-through-Data-Driven-Insights/blob/main/Employee%20performance%20report.png)
-
-- % Using Benefits: **80.82%**  
-- High Satisfaction Benefits: **41.95%**  
-- Top Usage: **Benefit D (85%)**  
-- Low ROI: **Benefit A (40% satisfaction)**  
-- Departments with high benefit usage (IT, Finance) showed better performance  
-
----
+The Looker Studio dashboards track department performance, training, attendance, and benefit usage and satisfaction for HR review.
 
 ## Recommendations
-- Reallocate underutilized benefits to high-impact programs  
-- Implement targeted training for at-risk employees in Sales and Operations  
-- Continue real-time performance monitoring using Looker dashboards  
-- Align benefit offerings with department-specific needs and engagement trends  
 
----
+1. Investigate the wellness benefit first: high recorded use with very low satisfaction suggests a design, access, or expectation problem worth diagnosing before renewal.
+2. Support Finance with targeted training access and workload review, given low completion and the smallest rating gain.
+3. Run training as a measured pilot with baseline matching before claiming performance impact.
+4. Capture benefit eligibility, cost, and dates so future analysis can assess value properly instead of usage alone.
 
-## Limitations
-- Dependent on timely and accurate HR data input  
-- Performance ratings may be influenced by subjective manager assessments  
-- Benefit usage satisfaction surveys may have response bias  
-- Dashboards require continuous maintenance to remain actionable  
+## Limitations and what was not claimed
 
----
+- No causal claim that training improved ratings; baseline differences remain.
+- No pay-equity, disciplinary, retention-prediction, or benefit ROI claims.
+- No dates, costs, eligibility rules, or sampling documentation were supplied.
+- Small department groups are unstable and were suppressed in dashboard views; this is not formal anonymization.
 
-## References
-- Looker Studio Documentation  
-- Google Sheets Data Management Guidelines  
-- HR Analytics Literature on Employee Performance & Benefits Optimization  
-- Internal Tech Innovators HR Reports  
+## Definitions used
+
+| Term | Definition in this project |
+| --- | --- |
+| Current rating | Latest performance rating, scored out of 5 |
+| Training completion | Employees completing training, divided by 244 employees |
+| Benefit record | One employee and benefit-type combination |
+| Benefit satisfaction | Recorded satisfaction for a benefit, scored out of 5 |
+| Rating gain | Current rating minus previous rating |
+
+## Data-quality checks
+
+- Missing-value, duplicate, and unmatched-ID checks across supplied fields.
+- Grain separation between 244 employees and 584 benefit records.
+- Department denominator review, including small-group suppression in dashboards.
+- Baseline comparison between training completers and non-completers.
+- Holm correction applied to the training-gain significance test.
+
+## Deliverables
+
+- Excel HR workbook with department and benefit summaries.
+- Python validation and statistical analysis.
+- Looker Studio performance and benefits dashboards.
+- Data dictionary, quality log, and business insights report.
+
+## How to read these results
+
+Read department and benefit differences as prompts for investigation, not verdicts. The strongest actionable signal is the wellness benefit's combination of high use and low satisfaction; the training result needs a matched pilot before any impact claim.
+
+## About the analyst
+
+Jerry Olatoyan is a Calgary-based Data Analyst working in business intelligence, data quality, and CRM data operations.
+
+- Portfolio: https://muse.ai/s/portfolio-site-draft-xyy6xsxt8xqsxwxdxe/JoCuYwDDkEH7FG0NFGWdayDLFXtpympDScpN1r6nqTI
+- LinkedIn: https://www.linkedin.com/in/jerry-olatoyan/
