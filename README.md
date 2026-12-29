@@ -50,7 +50,9 @@ HR and leadership needed one consistent view of performance ratings, training co
 
 ## Dashboard
 
-![Tech Innovators dashboard, HR overview](TechInnovators_Dashboard_Updated.png)
+![Tech Innovators dashboard view 1, employee performance](TechInnovators_View_1_Updated.png)
+
+![Tech Innovators dashboard view 2, employee benefits](TechInnovators_View_2_Updated.png)
 
 The Looker Studio dashboards track department performance, training, attendance, and benefit usage and satisfaction for HR review.
 
